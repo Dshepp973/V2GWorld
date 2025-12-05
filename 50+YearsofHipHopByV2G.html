@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 Years of Hip-Hop: The Evolution</title>
+    
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Oswald:wght@500;700&family=Permanent+Marker&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Styles & Utilities */
+        :root {
+            --neon-gold: #FFD700;
+            --neon-blue: #00F3FF;
+            --neon-pink: #FF0099;
+            --neon-purple: #bd00ff;
+            --graffiti-font: 'Permanent Marker', cursive;
+            --head-font: 'Oswald', sans-serif;
+            --mono-font: 'Roboto Mono', monospace;
+        }
+
+        body {
+            background-color: #080808;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Section Backgrounds with Parallax Feel */
+        .section-bg {
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+        
+        /* Dark overlay to ensure text readability on images */
+        .section-bg::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.85); /* Heavy tint */
+            z-index: 0;
+        }
+        
+        .section-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Specific Era Backgrounds - 4 Elements & Early 80s Theme */
+        .bg-hero { background-image: url('https://images.unsplash.com/photo-1571266028243-bd772a81335a?q=80&w=1600&auto=format&fit=crop'); } /* DJ Mixer/Turntables */
+        .bg-70s { background-image: url('https://images.unsplash.com/photo-1621360841012-680749022e20?q=80&w=1600&auto=format&fit=crop'); } /* Vinyl Record (DJing) */
+        .bg-80s { background-image: url('https://images.unsplash.com/photo-1594436577886-292150937c68?q=80&w=1600&auto=format&fit=crop'); } /* Boombox/Cassette (80s Tech) */
+        .bg-90s { background-image: url('https://images.unsplash.com/photo-1588693859124-b0a0322303e9?q=80&w=1600&auto=format&fit=crop'); } /* Graffiti Wall (Graffiti) */
+        .bg-00s { background-image: url('https://images.unsplash.com/photo-1525926477800-7a3be5802377?q=80&w=1600&auto=format&fit=crop'); } /* Classic Microphone (MCing) */
+        .bg-10s { background-image: url('https://images.unsplash.com/photo-1535525201195-235882877e38?q=80&w=1600&auto=format&fit=crop'); } /* Breakdancing/Movement (B-Boying) */
+        .bg-20s { background-image: url('https://images.unsplash.com/photo-1496293455970-f8581aae0e3c?q=80&w=1600&auto=format&fit=crop'); } /* Urban Street/Elements Mix */
+
+        /* Typography Overrides */
+        h1, h2, h3, h4 { font-family: var(--head-font); text-transform: uppercase; }
+        .font-graffiti { font-family: var(--graffiti-font); }
+        .font-mono { font-family: var(--mono-font); }
+
+        /* Neon Glow Effects */
+        .glow-text-pink { text-shadow: 0 0 10px rgba(255, 0, 153, 0.7); }
+        .glow-text-blue { text-shadow: 0 0 10px rgba(0, 243, 255, 0.7); }
+        .glow-text-gold { text-shadow: 0 0 10px rgba(255, 215, 0, 0.7); }
+        .glow-text-purple { text-shadow: 0 0 10px rgba(189, 0, 255, 0.7); }
+        .glow-box { box-shadow: 0 0 15px rgba(0, 243, 255, 0.2); }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        /* Interactive Card States */
+        .interactive-card {
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .interactive-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.8);
+        }
+        
+        /* Expandable Content */
+        .expand-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.8s ease-out, opacity 0.8s ease-out, margin-top 0.3s ease;
+        }
+        .expand-content.open {
+            max-height: 2000px; 
+            opacity: 1;
+            margin-top: 1.5rem;
+        }
+
+        /* Archive Text Style */
+        .archive-text {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #d1d5db;
+            border-left: 2px solid rgba(255,255,255,0.1);
+            padding-left: 1rem;
+            margin-top: 1rem;
+        }
+        .archive-header {
+            font-family: var(--mono-font);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        /* Archive Image Style */
+        .archive-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+            filter: grayscale(30%) sepia(20%); /* Historical feel */
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* 90s Region Selector Styles */
+        .region-btn {
+            transition: all 0.3s ease;
+            filter: grayscale(100%);
+            opacity: 0.6;
+        }
+        .region-btn:hover, .region-btn.active {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        .region-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .region-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        /* Animation Classes */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Spin Animation */
+        .spin-slow { animation: spin 1s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Timeline Connector */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, #444, #444, transparent);
+            transform: translateX(-50%);
+            z-index: 5; /* Adjusted z-index for clarity */
+        }
+
+        /* Chart Containers */
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        @media (min-width: 768px) {
+            .chart-wrapper { height: 400px; }
+        }
+
+        /* Nav Active State */
+        .nav-dot.active { background-color: var(--neon-gold); transform: scale(1.5); box-shadow: 0 0 10px var(--neon-gold); }
+        
+        .chevron { transition: transform 0.3s ease; }
+        .chevron.rotated { transform: rotate(180deg); }
+
+        /* Tree Node Styles */
+        .tree-node {
+            transition: all 0.3s ease;
+        }
+        .tree-node:hover circle {
+            stroke: #fff;
+            stroke-width: 2px;
+            filter: drop-shadow(0 0 8px rgba(255,255,255,0.5));
+        }
+        .tree-node:hover text {
+            fill: #fff;
+            font-weight: bold;
+        }
+
+        /* --- New Portal Styles (Recovered) --- */
+        .portal-container {
+            position: absolute;
+            z-index: 20;
+            top: 5%; /* Moved high up */
+        }
+
+        .portal-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .portal-frame {
+            position: relative;
+            border-radius: 12px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            border: 2px solid;
+            box-shadow: 0 0 15px 5px;
+            transition: transform 0.3s ease;
+        }
+        .portal-frame:hover {
+            transform: scale(1.05);
+        }
+
+        .qr-code-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 4px;
+            display: block;
+            background-color: white;
+            padding: 5px;
+        }
+        /* End New Portal Styles */
+        
+        /* Music Player Styles (Removed) */
+        .music-player-fixed {
+            display: none; 
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(0, -10px); }
+            100% { transform: translate(0, 0); }
+        }
+
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-600 selection:text-white">
+
+    <!-- Music Player HTML REMOVED -->
+
+    <!-- Sticky Navigation (Desktop) -->
+    <nav class="fixed right-8 top-1/2 transform -translate-y-1/2 z-50 hidden lg:flex flex-col gap-6 items-end">
+        <a href="#hero" class="group flex items-center gap-3 transition-all cursor-pointer">
+            <span class="opacity-0 group-hover:opacity-100 text-xs font-bold text-gray-400 transition-opacity">INTRO</span>
+            <div id="nav-hero" class="nav-dot w-2 h-2 rounded-full bg-gray-600 transition-all"></div>
+        </a>
+        <a href="#70s" class="group flex items-center gap-3 transition-all cursor-pointer">
+            <span class="opacity-0 group-hover:opacity-100 text-xs font-bold text-gray-400 transition-opacity">70s</span>
+            <div id="nav-70s" class="nav-dot w-2 h-2 rounded-full bg-gray-600 transition-all"></div>
+        </a>
+        <a href="#80s" class="group flex items-center gap-3 transition-all cursor-pointer">
+            <span class="opacity-0 group-hover:opacity-100 text-xs font-bold text-gray-400 transition-opacity">80s</span>
+            <div id="nav-80s" class="nav-dot w-2 h-2 rounded-full bg-gray-600 transition-all"></div>
+        </a>
+        <a href="#90s" class="group flex items-center gap-3 transition-all cursor-pointer">
+            <span class="opacity-0 group-hover:opacity-100 text-xs font-bold text-gray-400 transition-opacity">90s</span>
+            <div id="nav-90s" class="nav-dot w-2 h-2 rounded-full bg-gray-600 transition-all"></div>
+        </a>
+        <a href="#00s" class="group flex items-center gap-3 transition-all cursor-pointer">
+            <span class="opacity-0 group-hover:opacity-100 text-xs font-bold text-gray-400 transition-opacity">00s</span>
+            <div id="nav-00s" class="nav-dot w-2 h-2 rounded-full bg-gray-600 transition-all"></div>
+        </a>
+        <a href="#10s" class="group flex items-center gap-3 transition-all cursor-pointer">
+            <span class="opacity-0 group-hover:opacity-100 text-xs font-bold text-gray-400 transition-opacity">10s</span>
+            <div id="nav-10s" class="nav-dot w-2 h-2 rounded-full bg-gray-600 transition-all"></div>
+        </a>
+        <a href="#20s" class="group flex items-center gap-3 transition-all cursor-pointer">
+            <span class="opacity-0 group-hover:opacity-100 text-xs font-bold text-gray-400 transition-opacity">20s</span>
+            <div id="nav-20s" class="nav-dot w-2 h-2 rounded-full bg-gray-600 transition-all"></div>
+        </a>
+        <a href="#family-tree" class="group flex items-center gap-3 transition-all cursor-pointer">
+            <span class="opacity-0 group-hover:opacity-100 text-xs font-bold text-yellow-400 transition-opacity">TREE OF LIFE</span>
+            <div id="nav-tree" class="nav-dot w-2 h-2 rounded-full bg-yellow-600 transition-all"></div>
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="section-bg bg-hero relative min-h-screen flex items-center justify-center overflow-hidden">
+        
+        <!-- Portal 1: Venomous2000 Access (Right Side) -->
+        <div class="portal-container right-6" style="right: 5%; top: 5%;">
+            <a href="https://www.Venomous2000.com" target="_blank" class="portal-float flex flex-col items-center group">
+                <div class="portal-frame border-pink-500 shadow-pink-900/50 hover:shadow-pink-400/80">
+                    <img id="qr-v2g-sub" 
+                         src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://mailchi.mp/fec11c0c83f8/new-subscribers" 
+                         class="qr-code-img" 
+                         alt="QR Code for Mailchimp Subscription"
+                         onerror="this.src='https://placehold.co/100x100/101010/FF0099?text=SCAN+FOR+SUBSCRIBE'">
+                </div>
+                <span class="mt-2 text-xs font-mono text-pink-500 uppercase font-bold group-hover:text-white transition-colors">V2G ACCESS & SUBSCRIBE</span>
+            </a>
+        </div>
+
+        <!-- Portal 2: GVI / The Invenity Cosmic (Left Side - "3D Sub Portal") -->
+        <div class="portal-container left-6" style="left: 5%; top: 5%;">
+             <a href="https://www.THEINVENITYCOSMIC.COM" target="_blank" class="portal-float flex flex-col items-center group">
+                <div class="portal-frame border-yellow-500 shadow-yellow-900/50 hover:shadow-yellow-400/80">
+                     <img id="qr-gvi-link" 
+                          src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://www.NAHUCEGVI.org" 
+                          class="qr-code-img" 
+                          alt="QR Code for NAHUCEGVI.org"
+                          onerror="this.src='https://placehold.co/100x100/101010/FFD700?text=SCAN+FOR+GVI'">
+                </div>
+                <span class="mt-2 text-xs font-mono text-yellow-500 uppercase font-bold group-hover:text-white transition-colors">GVI COSMIC SCAN</span>
+            </a>
+        </div>
+
+        <!-- Overlay is handled by CSS -->
+        <div class="section-content container mx-auto px-6 relative z-10 text-center">
+            <div class="inline-block mb-6 px-4 py-1 rounded border border-yellow-500/30 bg-black/50 text-yellow-500 text-xs tracking-[0.2em] font-bold">
+                EST. 1973 // THE BRONX
+            </div>
+            <h1 class="text-7xl md:text-9xl font-black tracking-tighter text-white mb-2 leading-none" style="text-shadow: 0 10px 30px rgba(0,0,0,0.8);">
+                HIP HOP
+            </h1>
+            <h2 class="text-5xl md:text-7xl font-graffiti text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500 transform -rotate-3 inline-block drop-shadow-2xl">
+                EVOLUTION
+            </h2>
+            
+            <div class="max-w-3xl mx-auto mt-8 text-center space-y-6">
+                <p class="text-xl text-gray-300 leading-relaxed font-light">
+                    Fifty years of rhythm, rebellion, and rhyme. A digital archive of the culture that changed the world.
+                </p>
+                
+                <!-- Updated Branding / Living Record Notice with all hashtags -->
+                <div class="p-6 bg-black/40 border border-yellow-500/20 rounded-lg backdrop-blur-md inline-block max-w-2xl transform hover:scale-105 transition-transform duration-500">
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-neon-blue font-mono text-xs tracking-[0.3em] uppercase mb-1">A Living Record Deep Dive</span>
+                        <p class="text-gray-200 text-sm font-light italic mb-2">
+                            "This is an ongoing, updated archive... preserving the history as much as humanly possible."
+                        </p>
+                        <div class="h-px w-24 bg-gradient-to-r from-transparent via-yellow-500 to-transparent my-2"></div>
+                        <p class="text-xs text-gray-400 uppercase tracking-widest">
+                            A Contribution to Hip-Hop by <a href="https://Venomous2000.com" target="_blank" class="text-white font-bold hover:text-cyan-400 transition-colors">Venomous2000</a> <span class="text-gray-600">aka</span> <a href="https://www.NahuceGVI.org" target="_blank" class="text-white font-bold hover:text-green-400 transition-colors">Dwayne L. Sheppard</a>
+                        </p>
+                        <p class="text-sm font-black text-yellow-500 mt-2 tracking-widest">
+                            #GVI #V2G #RPP #NPD #SCW #NNS #TIC #BBT #SVP #USV #AOF #NJ #QS #VM #EMP #GG #DS2000 #H-AVE
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="#70s" class="mt-12 inline-flex flex-col items-center gap-2 text-gray-400 hover:text-white transition-colors duration-300">
+                <span class="text-xs tracking-widest uppercase">Begin Timeline</span>
+                <i data-lucide="chevrons-down" class="w-6 h-6 animate-bounce"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="relative">
+        <div class="timeline-line hidden md:block" style="z-index: 5;"></div>
+
+        <!-- 1970s -->
+        <section id="70s" class="section-bg bg-70s py-24 md:py-32 fade-in-section">
+            <div class="section-content container mx-auto px-4 md:px-8 max-w-7xl">
+                <div class="flex flex-col md:flex-row items-center gap-16">
+                    <div class="w-full md:w-1/2 md:text-right order-2 md:order-1">
+                        <div class="inline-block px-3 py-1 bg-yellow-500/10 border border-yellow-500/20 rounded mb-4 text-yellow-500 text-sm font-mono">1973 - 1979</div>
+                        <h3 class="text-6xl text-white mb-6 font-head tracking-tight">The Genesis</h3>
+                        <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                            August 11, 1973. 1520 Sedgwick Avenue. The blueprint was drafted in the dark.
+                        </p>
+                        <div class="glass-card p-6 rounded-none border-l-4 border-yellow-500 text-left" onclick="toggleCard(this)">
+                            <h5 class="text-yellow-500 font-bold uppercase text-sm mb-2">The Catalyst: NYC Blackout of '77</h5>
+                            <p class="text-sm text-gray-300 leading-relaxed">
+                                While DJ Kool Herc planted the seed in 1973, many historians argue the culture truly exploded after the New York City Blackout of 1977. During the looting that occurred in the widespread darkness, hundreds of aspiring DJs and MCs in the impoverished Bronx were able to "acquire" high-end audio equipment (mixers, turntables, speakers) that was previously unaffordable. This sudden influx of technology into the borough allowed the art form to scale from house parties to block parties almost overnight.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full md:w-1/2 order-1 md:order-2">
+                        <div class="grid grid-cols-2 gap-4">
+                            <!-- Pillars -->
+                            <div class="interactive-card glass-card p-6 hover:bg-white/5 transition-all cursor-pointer group border-t-2 border-transparent hover:border-yellow-500" onclick="toggleCard(this)">
+                                <i data-lucide="disc-3" class="w-8 h-8 text-yellow-500 mb-4 group-hover:rotate-90 transition-transform"></i>
+                                <h4 class="text-lg font-bold">DJing</h4>
+                                <div class="expand-content">
+                                    <img src="https://images.unsplash.com/photo-1461360370896-922624d12aa1?q=80&w=400&auto=format&fit=crop" class="archive-img" alt="Turntable">
+                                    <span class="archive-header">HISTORICAL CONTEXT</span>
+                                    <p class="archive-text">
+                                        The foundation of Hip-Hop. Herc's "Merry-Go-Round" technique involved using two copies of the same funk record to switch back and forth between the percussion breaks, effectively extending a 5-second drum loop into an infinite rhythmic bed. Later, Grandmaster Flash perfected this with "The Quick Mix Theory," using math and crayon markings on vinyl to loop beats with surgical precision, turning the turntable into a distinct musical instrument.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="interactive-card glass-card p-6 hover:bg-white/5 transition-all cursor-pointer group border-t-2 border-transparent hover:border-yellow-500" onclick="toggleCard(this)">
+                                <i data-lucide="mic-2" class="w-8 h-8 text-yellow-500 mb-4 group-hover:scale-110 transition-transform"></i>
+                                <h4 class="text-lg font-bold">MCing</h4>
+                                <div class="expand-content">
+                                    <span class="archive-header">HISTORICAL CONTEXT</span>
+                                    <p class="archive-text">
+                                        Originally, the MC (Master of Ceremonies) was secondary to the DJ, existing only to make announcements or shout out neighborhoods. Coke La Rock is widely credited as the first true MC. As the beats got longer, the "patter" evolved into rhythmic storytelling. Groups like The Cold Crush Brothers and The Treacherous Three turned MCing into a competitive performance art with synchronized routines, laying the groundwork for the intricate lyricism of later decades.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="interactive-card glass-card p-6 hover:bg-white/5 transition-all cursor-pointer group border-t-2 border-transparent hover:border-yellow-500" onclick="toggleCard(this)">
+                                <i data-lucide="move" class="w-8 h-8 text-yellow-500 mb-4 group-hover:translate-x-1 transition-transform"></i>
+                                <h4 class="text-lg font-bold">B-Boying</h4>
+                                <div class="expand-content">
+                                    <span class="archive-header">HISTORICAL CONTEXT</span>
+                                    <p class="archive-text">
+                                        The physical manifestation of the music. "Break-Boys" and "Break-Girls" would hit the floor the moment the DJ dropped the percussion break. Drawing influence from James Brown's footwork, tap dance, and even Kung-Fu movies popular in NYC at the time, crews like the Rock Steady Crew and the New York City Breakers codified the four elements of the dance: Toprock, Downrock, Power Moves, and Freezes.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="interactive-card glass-card p-6 hover:bg-white/5 transition-all cursor-pointer group border-t-2 border-transparent hover:border-yellow-500" onclick="toggleCard(this)">
+                                <i data-lucide="spray-can" class="w-8 h-8 text-yellow-500 mb-4 group-hover:-rotate-12 transition-transform"></i>
+                                <h4 class="text-lg font-bold">Graffiti</h4>
+                                <div class="expand-content">
+                                    <span class="archive-header">HISTORICAL CONTEXT</span>
+                                    <p class="archive-text">
+                                        Visual reclamation of public space. While tagging existed before Hip-Hop (notably TAKI 183), the culture adopted it as one of its pillars. It evolved from simple signatures to elaborate "wildstyle" masterpieces that covered entire subway cars. These rolling canvases traveled from the Bronx to Manhattan, forcing the city's elite to acknowledge the existence and names of the marginalized youth from the outer boroughs.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1980s -->
+        <section id="80s" class="section-bg bg-80s py-24 md:py-32 fade-in-section">
+            <div class="section-content container mx-auto px-4 md:px-8 max-w-7xl">
+                <div class="text-center mb-16">
+                    <div class="inline-block px-3 py-1 bg-cyan-500/10 border border-cyan-500/20 rounded mb-4 text-cyan-400 text-sm font-mono">1980 - 1989</div>
+                    <h3 class="text-6xl text-white mb-4 font-graffiti tracking-wide" style="text-shadow: 4px 4px 0px #000, -1px -1px 0 #06b6d4;">The Expansion</h3>
+                    <p class="text-gray-400 max-w-xl mx-auto">The block party moves to the stadium. MTV, Fashion, and Golden Age Lyricism.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                    <!-- Timeline connector -->
+                    <div class="absolute top-1/2 left-0 w-full h-[1px] bg-cyan-900/50 -z-10 hidden md:block"></div>
+
+                    <!-- Card 1 -->
+                    <div class="interactive-card glass-card p-8 rounded-sm border-t-4 border-cyan-500" onclick="toggleCard(this)">
+                        <span class="text-5xl font-black text-white/10 absolute top-2 right-4">82</span>
+                        <h4 class="text-2xl font-bold text-white mb-2">Social Awareness</h4>
+                        <p class="text-sm text-cyan-400 font-mono mb-4">GRANDMASTER FLASH</p>
+                        <p class="text-sm text-gray-400">"The Message" changes the narrative from party to protest.</p>
+                        <div class="expand-content">
+                            <span class="archive-header">ARCHIVE ENTRY: THE SHIFT</span>
+                            <p class="archive-text">
+                                Prior to 1982, commercial rap records like "Rapper's Delight" were strictly about partying, dancing, and having a good time. Grandmaster Flash & The Furious Five changed everything with "The Message." It was a slow, creeping beat that described the decay of the inner city in stark, journalistic detail ("broken glass everywhere," "rats in the front room"). This proved Hip-Hop could be a potent vehicle for social commentary and protest, paving the way for Public Enemy, N.W.A, and Kendrick Lamar. It was the first hip-hop recording selected by the Library of Congress for the National Recording Registry.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 2 -->
+                    <div class="interactive-card glass-card p-8 rounded-sm border-t-4 border-pink-500 mt-0 md:-mt-12 bg-gray-900" onclick="toggleCard(this)">
+                        <span class="text-5xl font-black text-white/10 absolute top-2 right-4">86</span>
+                        <h4 class="text-2xl font-bold text-white mb-2">The Look</h4>
+                        <p class="text-sm text-pink-400 font-mono mb-4">RUN-DMC & DAPPER DAN</p>
+                        <p class="text-sm text-gray-400">Adidas shells, Gold chains, and Harlem couture.</p>
+                        <div class="expand-content">
+                            <span class="archive-header">ARCHIVE ENTRY: STREETWEAR</span>
+                            <p class="archive-text">
+                                Run-DMC rejected the leather-and-studs disco costumes of the previous generation, choosing instead to dress exactly like the hustlers on the street corner: Fedora hats, black Lee jeans, and Adidas Superstars with no laces. This solidified the visual identity of the culture. Simultaneously in Harlem, Dapper Dan was inventing "luxury streetwear" by illegally remixing Gucci, Louis Vuitton, and Fendi fabrics into oversized bomber jackets and tracksuits for rappers and drug dealers, creating a high-fashion aesthetic that the actual fashion houses wouldn't embrace for another 30 years.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 3 -->
+                    <div class="interactive-card glass-card p-8 rounded-sm border-t-4 border-cyan-500" onclick="toggleCard(this)">
+                        <span class="text-5xl font-black text-white/10 absolute top-2 right-4">88</span>
+                        <h4 class="text-2xl font-bold text-white mb-2">Lyrical Complexity</h4>
+                        <p class="text-sm text-cyan-400 font-mono mb-4">RAKIM</p>
+                        <p class="text-sm text-gray-400">Transforming the flow with internal rhymes.</p>
+                        <div class="expand-content">
+                            <span class="archive-header">ARCHIVE ENTRY: THE GOD MC</span>
+                            <p class="archive-text">
+                                Before Rakim, most MCs utilized a simple "AABB" rhyme scheme with a shouting, high-energy delivery (think Run-DMC). Rakim, influenced by John Coltrane and jazz timing, introduced a calm, monotone flow saturated with complex internal rhymes and multisyllabic patterns ("I take 7 MCs put 'em in a line / add 7 more brothers who think they can rhyme..."). His release of *Paid in Full* in 1987 marked the beginning of the "Golden Age" of lyricism, setting the template for Nas, Jay-Z, and Eminem.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1990s: UPDATED REGION SELECTOR -->
+        <section id="90s" class="section-bg bg-90s py-24 md:py-32 fade-in-section">
+            <div class="section-content container mx-auto px-4 md:px-8 max-w-7xl">
+                <div class="flex flex-col lg:flex-row gap-12">
+                    
+                    <!-- Left: Info & Controls -->
+                    <div class="w-full lg:w-1/2">
+                        <div class="inline-block px-3 py-1 bg-purple-500/10 border border-purple-500/20 rounded mb-4 text-purple-400 text-sm font-mono">1990 - 1999</div>
+                        <h3 class="text-5xl text-white mb-2">The Golden Age</h3>
+                        <p class="text-gray-400 mb-8">The era of the Album. Sonic identities became regional religions.</p>
+                        
+                        <!-- Region Tabs -->
+                        <div class="flex gap-2 mb-8 flex-wrap">
+                            <button onclick="switchRegion('east')" id="btn-east" class="region-btn active flex-1 py-4 bg-gray-900 border border-gray-700 hover:border-orange-500 rounded text-center group min-w-[80px]">
+                                <span class="block text-xs text-gray-500 mb-1 font-mono">NYC</span>
+                                <span class="block text-xl font-black text-white group-hover:text-orange-500 transition-colors">EAST</span>
+                            </button>
+                            <button onclick="switchRegion('west')" id="btn-west" class="region-btn flex-1 py-4 bg-gray-900 border border-gray-700 hover:border-blue-500 rounded text-center group min-w-[80px]">
+                                <span class="block text-xs text-gray-500 mb-1 font-mono">LA</span>
+                                <span class="block text-xl font-black text-white group-hover:text-blue-500 transition-colors">WEST</span>
+                            </button>
+                            <button onclick="switchRegion('south')" id="btn-south" class="region-btn flex-1 py-4 bg-gray-900 border border-gray-700 hover:border-purple-500 rounded text-center group min-w-[80px]">
+                                <span class="block text-xs text-gray-500 mb-1 font-mono">ATL</span>
+                                <span class="block text-xl font-black text-white group-hover:text-purple-500 transition-colors">SOUTH</span>
+                            </button>
+                            <button onclick="switchRegion('north')" id="btn-north" class="region-btn flex-1 py-4 bg-gray-900 border border-gray-700 hover:border-yellow-500 rounded text-center group min-w-[80px]">
+                                <span class="block text-xs text-gray-500 mb-1 font-mono">CHI/DET</span>
+                                <span class="block text-xl font-black text-white group-hover:text-yellow-500 transition-colors">NORTH</span>
+                            </button>
+                        </div>
+
+                        <!-- Region Content Panels -->
+                        <div id="content-east" class="region-content active glass-card p-6 border-l-4 border-orange-500">
+                            <h4 class="text-2xl font-bold text-orange-500 mb-2">The Boom Bap</h4>
+                            <p class="text-gray-300 text-sm mb-4">Gritty, sample-heavy, lyrical. The sound of the subway and the cold concrete.</p>
+                            <span class="archive-header">SONIC DOSSIER</span>
+                            <p class="archive-text mb-4">
+                                Defined by the SP-1200 sampler, which limited sampling time and gave drums a crunchy, low-bit texture. Producers like DJ Premier and Pete Rock chopped jazz and soul records to create a "dusty" aesthetic. Lyrically, the focus was on dense wordplay, storytelling, and maintaining "street authenticity" above all else.
+                            </p>
+                            <ul class="text-sm space-y-2 text-gray-400 font-mono">
+                                <li class="flex items-center gap-2"><div class="w-2 h-2 bg-orange-500 rounded-full"></div>Nas - Illmatic (1994)</li>
+                                <li class="flex items-center gap-2"><div class="w-2 h-2 bg-orange-500 rounded-full"></div>Wu-Tang Clan - 36 Chambers (1993)</li>
+                                <li class="flex items-center gap-2"><div class="w-2 h-2 bg-orange-500 rounded-full"></div>Notorious B.I.G. - Ready to Die (1994)</li>
+                            </ul>
+                        </div>
+
+                        <div id="content-west" class="region-content glass-card p-6 border-l-4 border-blue-500">
+                            <h4 class="text-2xl font-bold text-blue-500 mb-2">G-Funk</h4>
+                            <p class="text-gray-300 text-sm mb-4">Synthesizers, P-Funk samples, deep bass. The sound of lowriders and endless sunshine.</p>
+                            <span class="archive-header">SONIC DOSSIER</span>
+                            <p class="archive-text mb-4">
+                                Pioneered by Dr. Dre, G-Funk slowed the tempo down. It relied less on chopping samples and more on replaying them with live instrumentation, specifically high-pitched "whining" synthesizers and deep, rolling basslines derived from 70s Parliament-Funkadelic records. The vibe was cinematic, hedonistic, and tailored for car stereo systems.
+                            </p>
+                            <ul class="text-sm space-y-2 text-gray-400 font-mono">
+                                <li class="flex items-center gap-2"><div class="w-2 h-2 bg-blue-500 rounded-full"></div>Dr. Dre - The Chronic (1992)</li>
+                                <li class="flex items-center gap-2"><div class="w-2 h-2 bg-blue-500 rounded-full"></div>Snoop Dogg - Doggystyle (1993)</li>
+                                <li class="flex items-center gap-2"><div class="w-2 h-2 bg-blue-500 rounded-full"></div>2Pac - All Eyez on Me (1996)</li>
+                            </ul>
+                        </div>
+
+                        <div id="content-south" class="region-content glass-card p-6 border-l-4 border-purple-500">
+                            <h4 class="text-2xl font-bold text-purple-500 mb-2">Dirty South</h4>
+                            <p class="text-gray-300 text-sm mb-4">Fast hi-hats, soul samples, distinct slang. "The South got something to say."</p>
+                            <span class="archive-header">SONIC DOSSIER</span>
+                            <p class="archive-text mb-4">
+                                While the coasts feuded, the South was building an empire. Outkast brought a psychedelic, funk-infused musicality (Organized Noize production), while labels like No Limit and Cash Money introduced the "bounce" rhythm—energetic, double-time hi-hats and heavy 808 bass kicks that would eventually evolve into modern Trap music.
+                            </p>
+                            <ul class="text-sm space-y-2 text-gray-400 font-mono">
+                                <li class="flex items-center gap-2"><div class="w-2 h-2 bg-purple-500 rounded-full"></div>Outkast - ATLiens (1996)</li>
+                                <li class="flex items-center gap-2"><div class="w-2 h-2 bg-purple-500 rounded-full"></div>Scarface - The Diary (1994)</li>
+                                <li class="flex items-center gap-2"><div class="w-2 h-2 bg-purple-500 rounded-full"></div>Three 6 Mafia - Mystic Stylez (1995)</li>
+                            </ul>
+                        </div>
+
+                        <div id="content-north" class="region-content glass-card p-6 border-l-4 border-yellow-500">
+                            <h4 class="text-2xl font-bold text-yellow-500 mb-2">The Midwest Swing</h4>
+                            <p class="text-gray-300 text-sm mb-4">Rapid-fire flows, unquantized drums, and Motown soul. Innovation from the heartland.</p>
+                            <span class="archive-header">SONIC DOSSIER</span>
+                            <p class="archive-text mb-4">
+                                The North carved a lane between the coasts by mastering speed and timing. In Chicago, the "Chopper" style emerged—rapid-fire lyricism over smooth melodies (Twista). In Detroit, J Dilla revolutionized production with unquantized, "drunken" drum patterns, while Eminem introduced complex multi-syllabic rhyme schemes that reset the bar for technical ability.
+                            </p>
+                            <ul class="text-sm space-y-2 text-gray-400 font-mono">
+                                <li class="flex items-center gap-2"><div class="w-2 h-2 bg-yellow-500 rounded-full"></div>Common - Resurrection (1994)</li>
+                                <li class="flex items-center gap-2"><div class="w-2 h-2 bg-yellow-500 rounded-full"></div>Twista - Adrenaline Rush (1997)</li>
+                                <li class="flex items-center gap-2"><div class="w-2 h-2 bg-yellow-500 rounded-full"></div>Eminem - The Slim Shady LP (1999)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Right: Chart -->
+                    <div class="w-full lg:w-1/2">
+                        <div class="glass-card p-6 rounded relative h-full flex flex-col justify-center">
+                            <div class="absolute top-4 right-4 text-xs text-gray-600 font-mono uppercase">Sonic Fingerprint Analysis</div>
+                            <div class="chart-wrapper">
+                                <canvas id="radarChart90s"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2000s: UPDATED DIGITAL DISRUPTION -->
+        <section id="00s" class="section-bg bg-00s py-24 md:py-32 fade-in-section">
+            <div class="section-content container mx-auto px-4 md:px-8 max-w-7xl">
+                <div class="glass-card p-8 md:p-12 rounded-lg border border-gray-800 bg-gray-900/80">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        
+                        <!-- Left: Tech Disruptor Timeline -->
+                        <div class="order-2 lg:order-1 relative">
+                            <!-- Decorative Tech Lines -->
+                            <div class="absolute top-0 bottom-0 left-4 w-px bg-blue-900/50"></div>
+                            
+                            <h4 class="text-blue-500 font-bold mb-6 flex items-center gap-2">
+                                <i data-lucide="cpu" class="w-5 h-5"></i> SYSTEM_FAILURE: THE INDUSTRY
+                            </h4>
+
+                            <div class="space-y-6 pl-10">
+                                <div class="relative group cursor-pointer" onclick="toggleCard(this)">
+                                    <div class="absolute -left-8 top-1 w-4 h-4 rounded-full bg-blue-900 border border-blue-500"></div>
+                                    <h5 class="text-white font-bold">1999: Napster</h5>
+                                    <p class="text-xs text-gray-400 mt-1">Music becomes free. Value plummets.</p>
+                                    <div class="expand-content">
+                                        <span class="archive-header">DEEP DIVE</span>
+                                        <p class="archive-text">
+                                            The launch of Napster fundamentally broke the music industry's revenue model. For the first time, fans could access any song instantly for free. While CD sales peaked in 2000, they began a catastrophic freefall immediately after. This forced Hip-Hop artists to rely less on album sales and more on merchandise, touring, and brand deals (e.g., 50 Cent's Vitamin Water deal) to generate revenue.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="relative group cursor-pointer" onclick="toggleCard(this)">
+                                    <div class="absolute -left-8 top-1 w-4 h-4 rounded-full bg-gray-800 border border-gray-500 group-hover:bg-white transition-colors"></div>
+                                    <h5 class="text-white font-bold">2001: The iPod</h5>
+                                    <p class="text-xs text-gray-400 mt-1">1,000 songs in your pocket.</p>
+                                    <div class="expand-content">
+                                        <span class="archive-header">REWRITING THE LANDSCAPE</span>
+                                        <p class="archive-text">
+                                            The launch of the iPod and its famous "1,000 songs in your pocket" campaign didn't just miniaturize music collections—it completely rewrote the rules of the industry. By unbundling the album, the $0.99 single became the new currency, destroying the $15 CD revenue model. For Hip-Hop, this shift was seismic. It allowed dense, extensive discographies to become portable, traveling with the listener everywhere. This mobility fueled the "Playlist Culture," where artists no longer competed just for album sales, but for a slot in a fan's daily rotation, forcing a shift in songwriting towards catchier, standalone tracks that could survive the shuffle button.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="relative group cursor-pointer" onclick="toggleCard(this)">
+                                    <div class="absolute -left-8 top-1 w-4 h-4 rounded-full bg-gray-800 border border-gray-500 group-hover:bg-yellow-500 transition-colors"></div>
+                                    <h5 class="text-white font-bold">2005: Datpiff & The Mixtape</h5>
+                                    <p class="text-xs text-gray-400 mt-1">Lil Wayne & 50 Cent master the "Free" economy.</p>
+                                    <div class="expand-content">
+                                        <span class="archive-header">DEEP DIVE</span>
+                                        <p class="archive-text">
+                                            Realizing that music was becoming free anyway, artists like Lil Wayne, 50 Cent, and later Drake began flooding the internet with high-quality "Mixtapes" for free. They used sites like Datpiff to distribute music directly to fans, bypassing record labels entirely. This "Blog Era" proved that giving music away for free could build a fanatical fanbase that would eventually monetize through concerts and loyalty.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right: Context & Chart -->
+                        <div class="order-1 lg:order-2 text-right">
+                            <div class="inline-block px-3 py-1 bg-blue-500/10 border border-blue-500/20 rounded mb-4 text-blue-400 text-sm font-mono">2000 - 2009</div>
+                            <h3 class="text-5xl text-white mb-4">Digital Disruption</h3>
+                            <p class="text-lg text-gray-300 mb-6">
+                                While the videos showed "Bling" and excess, the underlying business was collapsing. The CD era died, forcing the culture to reinvent itself through piracy, ringtones, and the digital hustle.
+                            </p>
+                            <div class="h-64 w-full">
+                                <canvas id="lineChart00s"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10s: UPDATED DATA CARDS -->
+        <section id="10s" class="section-bg bg-10s py-24 md:py-32 fade-in-section">
+            <div class="section-content container mx-auto px-4 md:px-8 max-w-7xl">
+                <div class="flex flex-col lg:flex-row gap-12 items-start">
+                    <div class="w-full lg:w-1/2">
+                        <div class="inline-block px-3 py-1 bg-green-500/10 border border-green-500/20 rounded mb-4 text-green-400 text-sm font-mono">2010 - 2019</div>
+                        <h3 class="text-5xl text-white mb-6">The New King</h3>
+                        <p class="text-gray-300 text-lg mb-8">
+                            In 2017, Hip-Hop surpassed Rock as the #1 genre in the US. Streaming services like Spotify and Apple Music didn't just change how we listen; they fundamentally altered the structure of songs and albums.
+                        </p>
+                        
+                        <!-- Interactive Data Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="group glass-card p-8 border-l-4 border-green-500 hover:bg-green-900/20 transition-all cursor-pointer" onclick="toggleCard(this)">
+                                <div class="flex justify-between items-start mb-2">
+                                    <i data-lucide="play-circle" class="text-green-500"></i>
+                                    <span class="text-xs text-gray-500 font-mono">MECHANICS</span>
+                                </div>
+                                <h4 class="text-xl font-bold text-white mb-1">The 30-Second Rule</h4>
+                                <p class="text-xs text-gray-400">Why intros disappeared.</p>
+                                <div class="expand-content">
+                                    <span class="archive-header">STREAMING ECONOMICS</span>
+                                    <p class="archive-text">
+                                        Streaming platforms only pay royalties if a user listens for at least 30 seconds. This created a new songwriting incentive: get to the hook immediately. The long, cinematic intros common in the 90s disappeared, replaced by songs that start with the chorus to prevent listeners from skipping. Additionally, albums became significantly longer (20+ tracks) to maximize the total play count and chart position.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="group glass-card p-8 border-l-4 border-green-500 hover:bg-green-900/20 transition-all cursor-pointer" onclick="toggleCard(this)">
+                                <div class="flex justify-between items-start mb-2">
+                                    <i data-lucide="globe" class="text-green-500"></i>
+                                    <span class="text-xs text-gray-500 font-mono">CULTURE</span>
+                                </div>
+                                <h4 class="text-xl font-bold text-white mb-1">High Art & The Academy</h4>
+                                <p class="text-xs text-gray-400">Pulitzers, Hall of Fames, and Doctorates.</p>
+                                <div class="expand-content">
+                                    <span class="archive-header">INSTITUTIONAL VALIDATION</span>
+                                    <p class="archive-text mb-4">
+                                        The 2010s marked the era where Hip-Hop was finally welcomed into the highest echelons of Western art and academia, transitioning from "street culture" to established canon.
+                                    </p>
+                                    <ul class="space-y-3 text-sm text-gray-300">
+                                        <li class="border-b border-gray-800 pb-2">
+                                            <span class="text-green-400 font-bold block text-xs mb-1">2013: THE HARVARD FELLOWSHIP</span>
+                                            <span class="font-bold">Nas</span> established the <em>Nasir Jones Hiphop Fellowship</em> at Harvard University, cementing the genre as a subject of serious academic study.
+                                        </li>
+                                        <li class="border-b border-gray-800 pb-2">
+                                            <span class="text-green-400 font-bold block text-xs mb-1">2017: SONGWRITERS HALL OF FAME</span>
+                                            <span class="font-bold">Jay-Z</span> became the first rapper inducted into the Songwriters Hall of Fame, officially recognizing rap lyrics as elite songwriting on par with Bob Dylan or Irving Berlin.
+                                        </li>
+                                        <li class="border-b border-gray-800 pb-2">
+                                            <span class="text-green-400 font-bold block text-xs mb-1">2018: THE PULITZER PRIZE</span>
+                                            <span class="font-bold">Kendrick Lamar's</span> *DAMN.* won the Pulitzer Prize for Music, the first non-jazz/non-classical work to ever win the award.
+                                        </li>
+                                        <li>
+                                            <span class="font-bold">Black Thought</span> (Tariq Trotter) received an Honorary Doctorate of Fine Arts from Rutgers University. Often hailed as the "Poet Laureate of Hip-Hop," this acknowledged his mastery of the English language and lyrical composition.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full lg:w-1/2">
+                        <div class="glass-card p-6 rounded relative bg-gradient-to-br from-gray-900 to-black">
+                             <div class="absolute top-4 left-4 text-xs text-green-500 font-mono uppercase tracking-widest">Market Dominance Data</div>
+                            <div class="chart-wrapper">
+                                <canvas id="barChart10s"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 20s: UPDATED VIRAL MECHANICS -->
+        <section id="20s" class="section-bg bg-20s py-24 md:py-32 fade-in-section">
+            <div class="section-content container mx-auto px-4 md:px-8 max-w-7xl">
+                <div class="relative rounded overflow-hidden bg-gray-900 border border-gray-800 p-8 md:p-12">
+                    <!-- Background decorative elements -->
+                    <div class="absolute top-0 right-0 w-96 h-96 bg-pink-600/10 blur-[100px]"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                        <div>
+                             <div class="inline-block px-3 py-1 bg-pink-500/10 border border-pink-500/20 rounded mb-4 text-pink-400 text-sm font-mono">2020 - PRESENT</div>
+                             <h3 class="text-5xl text-white mb-6">The Viral Age</h3>
+                             <p class="text-gray-300 mb-8">
+                                 The algorithm is the new A&R. Hits are manufactured in 15-second soundbites, and regional sounds (Drill, Afrobeats) go global instantly via TikTok.
+                             </p>
+
+                             <!-- Interactive List -->
+                             <div class="space-y-4">
+                                 <div class="border border-gray-700 bg-gray-800/50 p-4 rounded hover:border-pink-500 transition-colors cursor-pointer group" onclick="toggleCard(this)">
+                                     <div class="flex items-center gap-4">
+                                         <div class="w-10 h-10 rounded bg-gray-900 flex items-center justify-center text-pink-500 font-bold">1</div>
+                                         <h5 class="text-white font-bold flex-1">The "Snippet" Economy</h5>
+                                         <i data-lucide="chevron-down" class="text-gray-500 group-hover:text-white"></i>
+                                     </div>
+                                     <div class="expand-content">
+                                         <span class="archive-header">INDUSTRY SHIFT</span>
+                                         <p class="archive-text">
+                                             Traditional promotional cycles (radio, music videos) have been replaced by the "TikTok Test." Artists now leak 15-second snippets of songs before they are even finished. If the user-generated content (dances, memes) using that snippet goes viral, the song is completed and rush-released. If the snippet flops, the song is often scrapped entirely. This has led to shorter songs designed specifically for looping and social media engagement.
+                                         </p>
+                                     </div>
+                                 </div>
+
+                                 <div class="border border-gray-700 bg-gray-800/50 p-4 rounded hover:border-pink-500 transition-colors cursor-pointer group" onclick="toggleCard(this)">
+                                     <div class="flex items-center gap-4">
+                                         <div class="w-10 h-10 rounded bg-gray-900 flex items-center justify-center text-pink-500 font-bold">2</div>
+                                         <h5 class="text-white font-bold flex-1">Genre Fluidity & Globalization</h5>
+                                         <i data-lucide="chevron-down" class="text-gray-500 group-hover:text-white"></i>
+                                     </div>
+                                     <div class="expand-content">
+                                         <span class="archive-header">GLOBAL SOUND</span>
+                                         <p class="archive-text">
+                                             The internet has dissolved geographical borders. "New York Drill" is actually based on UK Drill beats, which are based on Chicago Drill flows. Afrobeats from Nigeria, Amapiano from South Africa, and K-Pop from Korea are now fusing effortlessly with American Trap. A kid in the Bronx can record over a beat made by a producer in the Netherlands and blow up overnight, creating a truly decentralized, global Hip-Hop ecosystem.
+                                         </p>
+                                     </div>
+                                 </div>
+                             </div>
+                        </div>
+
+                        <div class="flex flex-col justify-center">
+                            <div class="glass-card p-6">
+                                <h5 class="text-xs font-mono text-gray-500 mb-4 uppercase">Viral Velocity Comparison</h5>
+                                <div class="chart-wrapper">
+                                    <canvas id="barChart20s"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAMILY TREE SECTION (REPLACES AI LAB) -->
+        <section id="family-tree" class="py-24 fade-in-section relative min-h-screen">
+            <!-- Background Texture specific to this section -->
+            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none"></div>
+            
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center mb-12">
+                    <h3 class="text-5xl text-white mb-4 glow-text-gold font-head">The Global Tree of Life</h3>
+                    <p class="text-gray-400 font-mono mb-4">From the Bronx to the World. The Big Bang of Culture.</p>
+                    <p class="text-xs text-gray-500">Interactive: Click nodes to explore global scenes.</p>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-8 h-[800px]">
+                    <!-- Interactive Map Area -->
+                    <div class="lg:w-2/3 glass-card rounded-xl border border-gray-700 relative overflow-hidden group" id="tree-container">
+                        <!-- Pan/Zoom controls hint -->
+                        <div class="absolute top-4 right-4 z-20 bg-black/50 px-3 py-1 rounded text-xs text-gray-400 pointer-events-none">
+                            <i data-lucide="mouse-pointer-2" class="inline w-3 h-3 mr-1"></i> Interactive Map
+                        </div>
+
+                        <!-- SVG Tree (Global Radial Layout) -->
+                        <svg class="w-full h-full" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet">
+                            <!-- Definitions for glowing effects -->
+                            <defs>
+                                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feGaussianBlur stdDeviation="2" result="blur" />
+                                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                </filter>
+                                <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                                    <path d="M0,0 L0,6 L9,3 z" fill="#FBBF24" />
+                                </marker>
+                            </defs>
+
+                            <!-- CONNECTIONS (Drawn first so they are behind nodes) -->
+
+                            <!-- CENTER HUB CONNECTIONS -->
+                            <!-- To Tier 1 (US Regions) -->
+                            <path d="M500,420 L500,200" stroke="#555" stroke-width="2" /> <!-- To East Coast Node (Moved Up) -->
+                            <path d="M500,420 L180,420" stroke="#555" stroke-width="2" /> <!-- To West (Moved Left) -->
+                            <path d="M500,420 L820,420" stroke="#555" stroke-width="2" /> <!-- To South (Moved Right) -->
+
+                            <!-- NYC BOROUGHS CLUSTER (Radiating from Bronx center: 500,420) -->
+                            <path d="M500,420 L500,330" stroke="#FF0099" stroke-width="1" /> <!-- To Harlem -->
+                            <path d="M500,420 L580,390" stroke="#FF0099" stroke-width="1" /> <!-- To Queens -->
+                            <path d="M500,420 L570,480" stroke="#FF0099" stroke-width="1" /> <!-- To Brooklyn -->
+                            <path d="M500,420 L430,480" stroke="#FF0099" stroke-width="1" /> <!-- To Staten Island -->
+                            <path d="M500,420 L400,400" stroke="#FF0099" stroke-width="2" /> <!-- To NJ (6th Boro) -->
+                            
+                            <!-- LONG ISLAND (From Queens) -->
+                            <path d="M580,390 L660,380" stroke="#FF0099" stroke-width="1" stroke-dasharray="2,2" /> <!-- To Long Island -->
+
+                            <!-- JAMAICA (THE ROOTS - Feeds into Bronx from bottom) -->
+                            <path d="M500,650 L500,460" stroke="#FBBF24" stroke-width="2" stroke-dasharray="2,2" marker-end="url(#arrow)" /> <!-- To Bronx -->
+
+                            <!-- MIDWEST BRANCH (From Root) -->
+                            <path d="M500,420 L300,250" stroke="#555" stroke-width="2" /> <!-- To Chicago -->
+                            
+                            <!-- NATIVE AMERICAN (Rooted in US Soil) -->
+                            <path d="M500,420 L380,580" stroke="#FBBF24" stroke-width="1" stroke-dasharray="2,2" /> <!-- To Native American -->
+
+                            <!-- EAST COAST BRANCHES (From 500, 200) -->
+                            <path d="M500,200 L550,240" stroke="#555" stroke-width="1" /> <!-- To Philly -->
+                            <path d="M500,200 L450,240" stroke="#555" stroke-width="1" /> <!-- To Boston -->
+                            <path d="M500,200 L600,270" stroke="#555" stroke-width="1" /> <!-- To Baltimore -->
+                            
+                            <path d="M500,200 L400,140" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To Canada -->
+                            <path d="M500,200 L640,300" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To PR -->
+
+                            <!-- EUROPE CLUSTER (From East Coast) -->
+                            <path d="M500,200 L400,80" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To UK -->
+                            <path d="M500,200 L480,60" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To France -->
+                            <path d="M500,200 L560,60" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To Germany -->
+                            <path d="M500,200 L640,90" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To Norway -->
+                            <path d="M500,200 L720,130" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To Russia -->
+                            
+                            <!-- SIBERIA BRANCH (From Russia) -->
+                            <path d="M720,130 L800,110" stroke="#555" stroke-width="1" stroke-dasharray="2,2" /> <!-- To Siberia (Adjusted Y to 110) -->
+                             <!-- Australia (Near UK) -->
+                             <path d="M400,80 L320,60" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To Australia -->
+
+
+                            <!-- WEST COAST BRANCHES (From 180, 420) -->
+                            <path d="M180,420 L260,300" stroke="#FBBF24" stroke-width="1" stroke-dasharray="2,2" /> <!-- West To Ohio -->
+                            <path d="M180,420 L100,420" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To Hawaii -->
+                            <path d="M180,420 L120,320" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To Japan -->
+                            <path d="M180,420 L80,240" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To Korea -->
+                            <path d="M180,420 L100,150" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To China -->
+                            <path d="M180,420 L60,350" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To India -->
+                            <path d="M180,420 L120,520" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To Mexico -->
+                            <path d="M180,420 L200,600" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To Brazil -->
+
+                            <!-- SOUTH BRANCHES (From 820, 420) -->
+                            <path d="M820,420 L820,550" stroke="#bd00ff" stroke-width="2" /> <!-- To Texas -->
+                            <path d="M820,420 L900,350" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To Nigeria -->
+                            <path d="M820,420 L920,480" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To South Africa -->
+                            <path d="M900,350 L935,310" stroke="#555" stroke-width="1" stroke-dasharray="4,4" /> <!-- To Ethiopia (Adjusted Y to 310) -->
+                            <path d="M820,420 L850,250" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2" /> <!-- To Palestine -->
+
+                            <!-- NODES -->
+                            
+                            <!-- CENTER: BRONX -->
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('root')">
+                                <circle cx="500" cy="420" r="40" fill="#FFD700" filter="url(#glow)" />
+                                <text x="500" y="425" text-anchor="middle" fill="#000" font-size="12" font-weight="bold">THE BRONX</text>
+                                <text x="500" y="475" text-anchor="middle" fill="#FFD700" font-size="10" opacity="0.7">ORIGIN POINT</text>
+                            </g>
+                            
+                            <!-- JAMAICA (ROOT) -->
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('jamaica')">
+                                <circle cx="500" cy="650" r="30" fill="#059669" opacity="0.9" /> <!-- Green for Jamaica -->
+                                <text x="500" y="655" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">JAMAICA</text>
+                                <text x="500" y="690" text-anchor="middle" fill="#059669" font-size="9">THE ROOT</text>
+                            </g>
+
+                            <!-- NYC BOROUGHS (INNER RING) -->
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('harlem')">
+                                <circle cx="500" cy="330" r="22" fill="#FF0099" opacity="0.9" />
+                                <text x="500" y="335" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">HARLEM</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('queens')">
+                                <circle cx="580" cy="390" r="22" fill="#FF0099" opacity="0.9" />
+                                <text x="580" y="395" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">QUEENS</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('brooklyn')">
+                                <circle cx="570" cy="480" r="22" fill="#FF0099" opacity="0.9" />
+                                <text x="570" y="485" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">BROOKLYN</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('staten')">
+                                <circle cx="430" cy="480" r="20" fill="#FF0099" opacity="0.9" />
+                                <text x="430" y="485" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">SHAOLIN</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('longisland')">
+                                <circle cx="660" cy="380" r="20" fill="#FF0099" opacity="0.8" />
+                                <text x="660" y="415" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">LONG ISLAND</text>
+                            </g>
+                            
+                            <!-- NJ (6TH BORO) -->
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('nj')">
+                                <circle cx="400" cy="400" r="24" fill="#FF0099" opacity="1" stroke="#fff" stroke-width="1" />
+                                <text x="360" y="405" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">JERSEY</text>
+                                <text x="360" y="418" text-anchor="middle" fill="#FF0099" font-size="8">6TH BORO</text>
+                            </g>
+
+                            <!-- US REGIONS (MID RING) -->
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('east')">
+                                <circle cx="500" cy="200" r="35" fill="#FF0099" opacity="0.9" />
+                                <text x="500" y="205" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">EAST COAST</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('west')">
+                                <circle cx="180" cy="420" r="35" fill="#00F3FF" opacity="0.9" />
+                                <text x="180" y="425" text-anchor="middle" fill="#000" font-size="11" font-weight="bold">WEST COAST</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('south')">
+                                <circle cx="820" cy="420" r="35" fill="#bd00ff" opacity="0.9" />
+                                <text x="820" y="425" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">DIRTY SOUTH</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('chicago')">
+                                <circle cx="300" cy="250" r="30" fill="#FBBF24" opacity="0.9" />
+                                <text x="300" y="215" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">CHICAGO</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('native')">
+                                <circle cx="380" cy="580" r="22" fill="#FBBF24" opacity="0.8" />
+                                <text x="380" y="615" text-anchor="middle" fill="#FBBF24" font-size="9">NATIVE AM.</text>
+                            </g>
+                            
+                            <!-- US SATELLITES (EAST COAST CLUSTER) -->
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('philly')">
+                                <circle cx="550" cy="240" r="22" fill="#FF0099" opacity="0.8" />
+                                <text x="550" y="245" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">PHILLY</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('boston')">
+                                <circle cx="450" cy="240" r="20" fill="#FF0099" opacity="0.8" />
+                                <text x="450" y="245" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">BOSTON</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('bmore')">
+                                <circle cx="600" cy="270" r="20" fill="#FF0099" opacity="0.8" />
+                                <text x="600" y="275" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">BMORE</text>
+                            </g>
+
+                            <!-- US SATELLITES (MIDWEST/SOUTH) -->
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('ohio')">
+                                <circle cx="260" cy="300" r="24" fill="#FBBF24" opacity="0.8" />
+                                <text x="260" y="335" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">OHIO</text>
+                                <text x="260" y="345" text-anchor="middle" fill="#FBBF24" font-size="8" opacity="0.8">RUTHLESS</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('texas')">
+                                <circle cx="820" cy="550" r="28" fill="#bd00ff" opacity="0.8" />
+                                <text x="820" y="585" text-anchor="middle" fill="#bd00ff" font-size="10" font-weight="bold">TEXAS</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('hawaii')">
+                                <circle cx="100" cy="420" r="20" fill="#00F3FF" opacity="0.7" />
+                                <text x="100" y="450" text-anchor="middle" fill="#00F3FF" font-size="9">HAWAII</text>
+                            </g>
+
+                            <!-- GLOBAL EXPANSION (OUTER RINGS) -->
+                            
+                            <!-- North America Neighbors -->
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('canada')">
+                                <circle cx="400" cy="140" r="25" fill="#fff" opacity="0.8" />
+                                <text x="400" y="110" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">CANADA</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('puertorico')">
+                                <circle cx="640" cy="300" r="24" fill="#fff" opacity="0.8" />
+                                <text x="680" y="305" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">PUERTO RICO</text>
+                            </g>
+
+                            <!-- Europe -->
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('ukdrill')">
+                                <circle cx="400" cy="80" r="20" fill="#fff" opacity="0.7" />
+                                <text x="370" y="85" text-anchor="middle" fill="#fff" font-size="10">UK</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('france')">
+                                <circle cx="480" cy="60" r="20" fill="#fff" opacity="0.7" />
+                                <text x="480" y="30" text-anchor="middle" fill="#fff" font-size="10">FRANCE</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('germany')">
+                                <circle cx="560" cy="60" r="20" fill="#fff" opacity="0.7" />
+                                <text x="560" y="30" text-anchor="middle" fill="#fff" font-size="10">GERMANY</text>
+                            </g>
+                             <g class="cursor-pointer tree-node" onclick="showNodeDetails('norway')">
+                                <circle cx="640" cy="90" r="20" fill="#fff" opacity="0.8" />
+                                <text x="680" y="95" text-anchor="middle" fill="#fff" font-size="10">NORWAY</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('russia')">
+                                <circle cx="720" cy="130" r="20" fill="#fff" opacity="0.6" />
+                                <text x="760" y="135" text-anchor="middle" fill="#fff" font-size="10">RUSSIA</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('siberia')">
+                                <circle cx="800" cy="110" r="18" fill="#fff" opacity="0.5" /> <!-- ADJUSTED Y from 100 to 110 -->
+                                <text x="830" y="115" text-anchor="middle" fill="#fff" font-size="9">SIBERIA</text>
+                            </g>
+                            <!-- Australia -->
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('australia')">
+                                <circle cx="320" cy="60" r="20" fill="#fff" opacity="0.6" />
+                                <text x="320" y="35" text-anchor="middle" fill="#fff" font-size="10">AUSTRALIA</text>
+                            </g>
+
+                            <!-- Asia/Americas -->
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('china')">
+                                <circle cx="100" cy="150" r="22" fill="#00F3FF" opacity="0.5" />
+                                <text x="100" y="120" text-anchor="middle" fill="#00F3FF" font-size="10">CHINA</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('asia')">
+                                <circle cx="80" cy="240" r="20" fill="#00F3FF" opacity="0.5" />
+                                <text x="80" y="275" text-anchor="middle" fill="#00F3FF" font-size="10">S. KOREA</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('japan')">
+                                <circle cx="120" cy="320" r="22" fill="#00F3FF" opacity="0.6" />
+                                <text x="120" y="290" text-anchor="middle" fill="#00F3FF" font-size="10">JAPAN</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('india')">
+                                <circle cx="60" cy="350" r="24" fill="#00F3FF" opacity="0.7" />
+                                <text x="60" y="390" text-anchor="middle" fill="#00F3FF" font-size="10">INDIA</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('mexico')">
+                                <circle cx="120" cy="520" r="24" fill="#00F3FF" opacity="0.8" />
+                                <text x="80" y="525" text-anchor="middle" fill="#00F3FF" font-size="10">MEXICO</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('brazil')">
+                                <circle cx="200" cy="600" r="25" fill="#00F3FF" opacity="0.7" />
+                                <text x="200" y="640" text-anchor="middle" fill="#00F3FF" font-size="10">BRAZIL</text>
+                            </g>
+
+                            <!-- Africa / Resistance -->
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('palestine')">
+                                <circle cx="850" cy="250" r="22" fill="#ef4444" opacity="0.9" />
+                                <text x="850" y="290" text-anchor="middle" fill="#ef4444" font-size="10">PALESTINE</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('afrobeats')">
+                                <circle cx="900" cy="350" r="25" fill="#bd00ff" opacity="0.7" />
+                                <text x="940" y="355" text-anchor="middle" fill="#bd00ff" font-size="10">NIGERIA</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('ethiopia')">
+                                <circle cx="935" cy="310" r="20" fill="#bd00ff" opacity="0.6" /> <!-- ADJUSTED X from 950 and Y from 280 to 310 -->
+                                <text x="965" y="315" text-anchor="middle" fill="#bd00ff" font-size="10">ETHIOPIA</text>
+                            </g>
+                            <g class="cursor-pointer tree-node" onclick="showNodeDetails('southafrica')">
+                                <circle cx="920" cy="480" r="22" fill="#bd00ff" opacity="0.6" />
+                                <text x="920" y="520" text-anchor="middle" fill="#bd00ff" font-size="10">S. AFRICA</text>
+                            </g>
+
+                        </svg>
+                    </div>
+
+                    <!-- Detail Panel (Museum Plaque style) -->
+                    <div class="lg:w-1/3 glass-card p-8 flex flex-col justify-center border-l-4 border-yellow-500 bg-black/80" id="tree-details">
+                        <div id="detail-content" class="animate-pulse">
+                            <h4 class="text-3xl font-bold text-white mb-2">GLOBAL ARCHIVE</h4>
+                            <p class="text-gray-500 font-mono text-xs mb-6">SELECT A REGION...</p>
+                            <p class="text-gray-400">Click on any glowing node to unlock the history of Hip-Hop's expansion into that territory.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision / Future: UPDATED CONTENT -->
+        <section id="vision" class="py-24 fade-in-section text-center">
+            <h3 class="text-4xl md:text-5xl text-white mb-4">The Next 10 Years</h3>
+            <p class="text-gray-500 mb-16 font-mono text-sm">PROJECTION MODEL: 2026 - 2036</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                <!-- Future Card 1 -->
+                <div class="glass-card p-8 group hover:-translate-y-2 transition-transform duration-500" onclick="toggleCard(this)">
+                    <div class="w-12 h-12 bg-purple-900/50 rounded flex items-center justify-center text-purple-400 mb-6 border border-purple-500/30">
+                        <i data-lucide="blocks" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2">Ownership & Web3</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        The end of the "360 Deal." Smart contracts will automate royalties, splitting revenue instantly between producers, writers, and sample holders, creating a transparent ledger of culture.
+                    </p>
+                    <div class="expand-content">
+                        <span class="archive-header">DETAILS</span>
+                        <p class="archive-text">Decentralization through blockchain technology aims to give artists greater control over their intellectual property and revenue streams, potentially replacing traditional record labels with automated contracts.</p>
+                    </div>
+                </div>
+                
+                <!-- Future Card 2 -->
+                <div class="glass-card p-8 group hover:-translate-y-2 transition-transform duration-500" onclick="toggleCard(this)">
+                    <div class="w-12 h-12 bg-pink-900/50 rounded flex items-center justify-center text-pink-400 mb-6 border border-pink-500/30">
+                        <i data-lucide="glasses" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2">Hyper-Localization</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        As the internet homogenizes, value returns to the hyper-local. We will see the rise of micro-scenes in non-traditional hubs (Africa, SE Asia, rural US) dominating global charts.
+                    </p>
+                    <div class="expand-content">
+                        <span class="archive-header">DETAILS</span>
+                        <p class="archive-text">Viral platforms like TikTok and localized streaming data mean a regional sound can gain global traction instantly, shifting power away from traditional metropolitan music centers (NYC/LA).</p>
+                    </div>
+                </div>
+                
+                <!-- Future Card 3 -->
+                <div class="glass-card p-8 group hover:-translate-y-2 transition-transform duration-500" onclick="toggleCard(this)">
+                    <div class="w-12 h-12 bg-yellow-900/50 rounded flex items-center justify-center text-yellow-400 mb-6 border border-yellow-500/30">
+                        <i data-lucide="book-open" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2">Institutional Power</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Hip-Hop becomes the primary curriculum for history, philosophy, and economics in universities. It transitions from "counter-culture" to the established canon of Western art.
+                    </p>
+                    <div class="expand-content">
+                        <span class="archive-header">DETAILS</span>
+                        <p class="archive-text">The genre's acceptance into prestigious institutions (Pulitzer, Harvard) confirms its permanent place as a subject of serious academic and historical study, ensuring its preservation and continued influence.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Google Review Link (LAST Section before the Footer) -->
+        <section id="feedback" class="py-12 text-center bg-gray-900/50 border-t border-b border-gray-800">
+            <div class="container mx-auto px-6">
+                 <h4 class="text-3xl font-head text-white mb-4">GIVE US FEEDBACK</h4>
+                <a href="https://share.google/WeAsxDPfRHWCHZOer" target="_blank" class="inline-flex items-center gap-3 px-8 py-4 bg-yellow-600 text-black font-bold uppercase rounded-lg tracking-widest transition-all glow-box hover:bg-yellow-400" style="box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);">
+                    <i data-lucide="star" class="w-5 h-5 fill-black"></i>
+                    LEAVE A GOOGLE REVIEW
+                </a>
+                <p class="text-gray-500 text-xs mt-3 font-mono">Your perspective helps preserve the culture.</p>
+            </div>
+        </section>
+
+
+        <!-- V2G Branding Footer: UPDATED -->
+        <footer class="py-16 border-t border-white/5 relative overflow-hidden bg-black">
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div class="text-center md:text-left">
+                        <h5 class="text-3xl font-black text-white tracking-tighter uppercase mb-2">
+                            <span class="text-blue-500">V2G</span>multimedia <span class="text-gray-600 mx-2 text-xl">X</span> <span class="text-green-500">GVI</span>
+                        </h5>
+                        <p class="text-gray-500 text-xs tracking-wide">GLOBAL VILLAGE INITIATIVE & V2G.</p>
+                    </div>
+                    
+                    <div class="flex flex-col items-center md:items-end gap-3 font-mono text-sm">
+                        <a href="https://V2Gmultimedia.com" target="_blank" class="text-gray-400 hover:text-white transition-colors hover:underline flex items-center gap-2">
+                            <i data-lucide="globe" class="w-4 h-4 text-blue-500"></i> V2Gmultimedia.com
+                        </a>
+                        <a href="https://www.NAHUCEGVI.org" target="_blank" class="text-gray-400 hover:text-white transition-colors hover:underline flex items-center gap-2">
+                            <i data-lucide="users" class="w-4 h-4 text-green-500"></i> NAHUCEGVI.org
+                        </a>
+                        <a href="https://www.TheInvenitycosmic.com" target="_blank" class="text-gray-400 hover:text-white transition-colors hover:underline flex items-center gap-2">
+                            <i data-lucide="stars" class="w-4 h-4 text-purple-500"></i> TheInvenitycosmic.com
+                        </a>
+                        <a href="https://instagram.com/venomous2000" target="_blank" class="text-gray-400 hover:text-white transition-colors hover:underline flex items-center gap-2">
+                            <i data-lucide="instagram" class="w-4 h-4 text-pink-500"></i> @venomous2000
+                        </a>
+                    </div>
+                </div>
+                <div class="mt-12 text-center text-gray-700 text-xs font-mono">
+                    <p>&copy; 2026 V2Gmultimedia & GVI. All Rights Reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- CORE CHART VARIABLES (GLOBAL SCOPE) ---
+        const commonOptions = {
+            responsive: true, maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { color: '#9ca3af', font: { family: 'Inter' } } },
+                tooltip: { backgroundColor: 'rgba(20, 20, 20, 0.9)', titleColor: '#fff', bodyColor: '#ccc', borderColor: '#333', borderWidth: 1, padding: 10 }
+            }
+        };
+
+        const gridColor = 'rgba(255, 255, 255, 0.05)';
+        const textColor = '#6b7280';
+        let radarChart;
+        
+        // --- CHART INITIALIZATION FUNCTIONS (GLOBAL SCOPE) ---
+        function initRadarChart() {
+            const ctxRadar = document.getElementById('radarChart90s');
+            if (ctxRadar) {
+                radarChart = new Chart(ctxRadar, {
+                    type: 'radar',
+                    data: {
+                        labels: ['Jazz/Soul Samples', 'Tempo Speed', 'Synth Heavy', 'Lyrical Density', 'Bass Heavy'],
+                        datasets: [
+                            {
+                                label: 'East Coast (Boom Bap)',
+                                data: [9, 5, 2, 9, 6],
+                                borderColor: '#f97316', backgroundColor: 'rgba(249, 115, 22, 0.2)', pointBackgroundColor: '#f97316', borderWidth: 2
+                            }
+                        ]
+                    },
+                    options: {
+                        ...commonOptions,
+                        scales: {
+                            r: {
+                                angleLines: { color: gridColor }, grid: { color: gridColor },
+                                pointLabels: { color: '#9ca3af', font: { size: 10, family: 'Roboto Mono' } }, ticks: { display: false, max: 10 }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        function updateRadarChart(region) {
+            if(!radarChart) {
+                initRadarChart();
+                if (!radarChart) return;
+            }
+            
+            let newData, newLabel, newColor;
+            if (region === 'east') { newLabel = 'East Coast (Boom Bap)'; newData = [9, 5, 2, 9, 6]; newColor = '#f97316'; } 
+            else if (region === 'west') { newLabel = 'West Coast (G-Funk)'; newData = [4, 6, 9, 6, 9]; newColor = '#3b82f6'; } 
+            else if (region === 'south') { newLabel = 'Dirty South'; newData = [7, 8, 7, 5, 10]; newColor = '#a855f7'; } 
+            else if (region === 'north') { newLabel = 'The North (Speed & Soul)'; newData = [8, 9, 4, 10, 6]; newColor = '#eab308'; }
+
+            radarChart.data.datasets[0].label = newLabel;
+            radarChart.data.datasets[0].data = newData;
+            radarChart.data.datasets[0].borderColor = newColor;
+            radarChart.data.datasets[0].backgroundColor = newColor + '33';
+            radarChart.data.datasets[0].pointBackgroundColor = newColor;
+            radarChart.update();
+        }
+
+        // --- GLOBAL UTILITY FUNCTIONS (used by onclick) ---
+        function toggleCard(element) {
+            const content = element.querySelector('.expand-content');
+            const chevron = element.querySelector('.chevron');
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                if(chevron) chevron.classList.remove('rotated');
+            } else {
+                content.classList.add('open');
+                if(chevron) chevron.classList.add('rotated');
+            }
+        }
+
+        function switchRegion(region) {
+            document.querySelectorAll('.region-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.region-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(`btn-${region}`).classList.add('active');
+            document.getElementById(`content-${region}`).classList.add('active');
+            updateRadarChart(region);
+        }
+
+        function showNodeDetails(nodeKey) {
+            const data = treeData[nodeKey];
+            const panel = document.getElementById('tree-details');
+            const content = document.getElementById('detail-content');
+            
+            // Fade out
+            content.style.opacity = '0';
+            
+            setTimeout(() => {
+                // Update Content
+                content.innerHTML = `
+                    <div class="border-l-4 border-current pl-4 ${data.color}">
+                        <span class="font-mono text-xs uppercase tracking-widest text-gray-500 mb-1 block">${data.year}</span>
+                        <h4 class="text-3xl font-bold text-white mb-4 uppercase leading-none">${data.title}</h4>
+                    </div>
+                    
+                    <div class="mt-6 space-y-6">
+                        <div>
+                            <span class="text-xs font-mono text-gray-600 uppercase block mb-2">ORIGIN STORY</span>
+                            <p class="text-gray-300 text-sm leading-relaxed">${data.description}</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white/5 p-3 rounded">
+                                <span class="text-[10px] font-mono text-gray-500 uppercase block mb-1">KEY FIGURES</span>
+                                <p class="text-white text-xs font-bold">${data.figures}</p>
+                            </div>
+                            <div class="bg-white/5 p-3 rounded">
+                                <span class="text-[10px] font-mono text-gray-500 uppercase block mb-1">GLOBAL IMPACT</span>
+                                <p class="text-white text-xs">${data.impact}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                // Fade in
+                content.style.opacity = '1';
+                panel.classList.remove('border-yellow-500');
+            }, 200);
+        }
+
+        const treeData = {
+            'root': {
+                title: "THE SOURCE: THE BRONX",
+                year: "1973",
+                color: "text-yellow-500",
+                description: "The singularity. In the rec room of 1520 Sedgwick Avenue, DJ Kool Herc isolated the breakbeat. This innovation birthed the culture. It was local, raw, and built on the philosophy of 'making something out of nothing.'",
+                figures: "DJ Kool Herc, Afrika Bambaataa, Grandmaster Flash",
+                impact: "The foundation of all modern youth culture."
+            },
+            'east': {
+                title: "EAST COAST: THE REGION",
+                year: "1980s - 1990s",
+                color: "text-pink-500",
+                description: "The broader East Coast sound extended beyond NYC. From the raw energy of Philly to the intellectual rap of Boston, the East Coast maintained a focus on lyricism and boom-bap production.",
+                figures: "Guru (Boston), The Roots (Philly), Wu-Tang (SI)",
+                impact: "Established the MC as a lyrical virtuoso."
+            },
+            'boston': {
+                title: "BOSTON: THE BEAN",
+                year: "1980s - Present",
+                color: "text-pink-500",
+                description: "Known for intellectual depth and raw street ethics. The scene produced legends like Guru (of Gang Starr), who pioneered the fusion of Jazz and Hip-Hop, and underground stalwarts like Edo G. It balances gritty boom-bap with high-level lyricism.",
+                figures: "Guru, Edo G, Benzino, Joyner Lucas, Coi Leray",
+                impact: "Pivotal in bridging Jazz and Hip-Hop (Gang Starr)."
+            },
+            'bmore': {
+                title: "BALTIMORE: B-MORE CLUB",
+                year: "1990s - Present",
+                color: "text-pink-500",
+                description: "A unique blend of Hip-Hop and high-energy breakbeat house. 'B-More Club' music is raw, repetitive, and designed for dance battles. It heavily influenced modern Jersey Club and mainstream pop production.",
+                figures: "Miss Tony, Rye Rye, Tate Kobang, JPEGMAFIA, 6lack",
+                impact: "Created the 'Club' sound that permeates modern dance music."
+            },
+            'harlem': {
+                title: "HARLEM: MANHATTAN",
+                year: "1970s - Present",
+                color: "text-pink-500",
+                description: "Harlem brought the 'Swag' to Hip-Hop. Known for flashy fashion and a distinct, confident slang. From the early days of Doug E. Fresh to the Diplomats (Dipset) era, Harlem defined the 'hustler' aesthetic.",
+                figures: "Big L, Cam'ron, Doug E. Fresh, A$AP Rocky, Puff Daddy",
+                impact: "Invented the modern 'Fly' aesthetic and commercial dominance."
+            },
+            'queens': {
+                title: "QUEENS: THE BRIDGE",
+                year: "1980s - Present",
+                color: "text-pink-500",
+                description: "Queensbridge Houses is arguably the most important block in Hip-Hop history outside the Bronx. Queens artists introduced complex poetic lyricism (Nas) and grimy street tales (Mobb Deep), as well as the commercial juggernauts (50 Cent, LL Cool J).",
+                figures: "Nas, Mobb Deep, A Tribe Called Quest, 50 Cent, Run-DMC",
+                impact: "Perfected the 'Street Poet' archetype."
+            },
+            'brooklyn': {
+                title: "BROOKLYN: SPREAD LOVE",
+                year: "1980s - Present",
+                color: "text-pink-500",
+                description: "Brooklyn is the heavy hitter. Known for a harder, grittier edge and immense pride. It produced arguably the greatest flow of all time (Biggie) and the biggest mogul of all time (Jay-Z).",
+                figures: "Notorious B.I.G., Jay-Z, Mos Def, Lil' Kim, Big Daddy Kane",
+                impact: "Dominated the 90s and 2000s commercial landscape."
+            },
+            'staten': {
+                title: "STATEN ISLAND: SHAOLIN",
+                year: "1990s - Present",
+                color: "text-pink-500",
+                description: "The rugged, isolated borough. The Wu-Tang Clan turned Staten Island into 'Shaolin', creating a dark, cinematic, Kung-Fu influenced mythology that changed the business of Hip-Hop forever.",
+                figures: "Wu-Tang Clan (RZA, Method Man, Ghostface Killah)",
+                impact: "Revolutionized the 'Posse Cut' and independent business leverage."
+            },
+            'longisland': {
+                title: "LONG ISLAND: THE SUBURBS",
+                year: "1980s - Present",
+                color: "text-pink-500",
+                description: "Don't sleep on Strong Island. The suburbs produced some of the most innovative and avant-garde styles in history, from the complex rhyme schemes of Rakim to the political fury of Public Enemy and the jazz-rap of De La Soul.",
+                figures: "Rakim, Public Enemy, De La Soul, EPMD, MF DOOM",
+                impact: "Introduced advanced lyricism and sampling versatility."
+            },
+            'west': {
+                title: "WEST COAST: G-FUNK",
+                year: "1988 - 1996",
+                color: "text-cyan-400",
+                description: "Los Angeles changed the tempo. Influenced by car culture and P-Funk, Dr. Dre pioneered 'G-Funk': slow, rolling basslines and high-pitched synthesizers. Music made for lowriders and sunshine.",
+                figures: "Dr. Dre, Snoop Dogg, Tupac, N.W.A",
+                impact: "Globalized the 'Gangsta Rap' aesthetic."
+            },
+            'south': {
+                title: "THE DIRTY SOUTH",
+                year: "1990s - Present",
+                color: "text-purple-500",
+                description: "The 'Third Coast.' Defined by deep 808 bass, fast hi-hats, and chants. From Miami Bass to New Orleans Bounce to Atlanta Trap, the South created the dominant sound of modern radio.",
+                figures: "Outkast, Lil Wayne, Three 6 Mafia",
+                impact: "Created 'Trap' music, the current global standard."
+            },
+            'texas': {
+                title: "TEXAS: CHOPPED & SCREWED",
+                year: "1990s - Present",
+                color: "text-purple-500",
+                description: "Everything is bigger in Texas. DJ Screw created a genre by slowing records down to a hallucinogenic crawl. Meanwhile, UGK and Scarface provided the gritty, blues-soaked storytelling that defined Southern lyricism.",
+                figures: "DJ Screw, UGK (Bun B & Pimp C), Scarface, Travis Scott, Megan Thee Stallion",
+                impact: "Invented the 'Chopped & Screwed' remix technique."
+            },
+            'jamaica': {
+                title: "JAMAICA: THE ROOTS",
+                year: "1960s - Present",
+                color: "text-green-500",
+                description: "Without Jamaica, there is no Hip-Hop. The Sound System culture, the concept of the 'DJ' (Selector) and 'Toasting' (rhythmic talking over beats) were brought to the Bronx by Jamaican immigrants like DJ Kool Herc. It is the spiritual motherland of the culture.",
+                figures: "DJ Kool Herc, King Tubby, Sean Paul, Bob Marley",
+                impact: "Provided the blueprint for the DJ, the MC, and the Remix (Dub)."
+            },
+            'canada': {
+                title: "CANADA: THE 6IX",
+                year: "2000s - Present",
+                color: "text-white",
+                description: "Once ignored, Toronto became the center of the music world in the 2010s. Led by Drake and The Weeknd, the 'Toronto Sound'—moody, atmospheric, and melody-driven—reshaped the sound of global pop and hip-hop.",
+                figures: "Drake, The Weeknd, Tory Lanez, KAYTRANADA, Kardinal Offishall",
+                impact: "Blurred the lines between R&B and Rap, dominating the streaming era."
+            },
+            'puertorico': {
+                title: "PUERTO RICO: REGGAETON",
+                year: "1990s - Present",
+                color: "text-white",
+                description: "Born from the mix of Panamanian reggae en español and NYC Hip-Hop, Reggaeton is the cousin of Hip-Hop. Artists like Daddy Yankee and Bad Bunny have taken the 'Dembow' rhythm and made it the most consumed genre on the planet.",
+                figures: "Daddy Yankee, Bad Bunny, Tego Calderón, Ivy Queen",
+                impact: "Merging Hip-Hop swagger with Caribbean rhythms to conquer the world."
+            },
+            'australia': {
+                title: "AUSTRALIA: SKIP HOP & DRILL",
+                year: "1990s - Present",
+                color: "text-white",
+                description: "From the BBQ rap of the Hilltop Hoods to the gritty, Pacific-Islander led Drill scene of Western Sydney (Onefour), Australian Hip-Hop has evolved from imitating American accents to finding its own authentic, multicultural voice.",
+                figures: "Hilltop Hoods, The Kid LAROI, Onefour, Kerser",
+                impact: "Onefour's impact on the global Drill scene is undeniable."
+            },
+            'hawaii': {
+                title: "HAWAII: ISLAND FLOW",
+                year: "1990s - Present",
+                color: "text-cyan-400",
+                description: "A melting pot of cultures. Hawaiian Hip-Hop blends mainland influence with island vibes and reggae. It's a scene deeply connected to the land and the unique 'Pidgin' dialect.",
+                figures: "Katanagatari, Prie, Suds, Kavet the Catalyst",
+                impact: "Representing the Pacific Islander experience in the culture."
+            },
+            'ethiopia': {
+                title: "ETHIOPIA: ETHIO-HOP",
+                year: "2000s - Present",
+                color: "text-purple-500",
+                description: "Blending traditional Ethiopian scales (tizita, bati) with boom-bap and trap beats. The scene in Addis Ababa is vibrant, using the music to address social issues and celebrate the country's ancient history.",
+                figures: "Teddy Afro, Lij Michael, Skat Nati",
+                impact: "Fusing ancient pentatonic scales with modern 808s."
+            },
+            'nj': {
+                title: "JERSEY: THE 6TH BORO",
+                year: "1980s - Present",
+                color: "text-pink-500",
+                description: "New Jersey is more than the '6th Borough'; it is a spiritual fortress for the culture. Newark is the home of the **Temple of Hip Hop**, officially establishing it as a **Universal Cultural Landmark**. Alongside the South Bronx, it stands as a site of immense spiritual and cultural significance, serving as a guardian of Hip-Hop's divine principles and history.",
+                figures: "Naughty By Nature, Redman, Queen Latifah, The Fugees, Joe Budden",
+                impact: "Home of the Temple of Hip Hop; A Universal Cultural Landmark."
+            },
+            'philly': {
+                title: "PHILADELPHIA: ILLADELPH",
+                year: "1980s - Present",
+                color: "text-pink-500",
+                description: "Known for its ferocious battle rap culture and deep musicality. Philly MCs are known for aggression and storytelling. The Roots brought live instrumentation to the forefront, while the Roc-A-Fella era saw Beanie Sigel and Freeway define the street sound.",
+                figures: "The Roots, Meek Mill, Beanie Sigel, Eve, Schoolly D, Lil Uzi Vert",
+                impact: "Pioneered Gangsta Rap (Schoolly D) and Live Band Hip-Hop."
+            },
+            'chicago': {
+                title: "CHICAGO: THE WINDY CITY",
+                year: "1990s - Present",
+                color: "text-yellow-500",
+                description: "A tale of two cities: The soulful, conscious 'backpack' rap of the Common/Kanye West era, and the dark, nihilistic energy of the 'Drill' movement birthed by Chief Keef. Chicago is a central pillar of Hip-Hop innovation.",
+                figures: "Kanye West, Common, Twista, Lupe Fiasco, Chief Keef, Lil Durk",
+                impact: "Kanye changed production forever; Keef invented Drill."
+            },
+            'ohio': {
+                title: "OHIO: THE CROSSROADS",
+                year: "1990s - Present",
+                color: "text-yellow-500",
+                description: "The Midwest rapid-fire flow found its home here. The legendary connection happened when Bone Thugs-n-Harmony took a one-way bus ticket to LA to audition for Eazy-E. Eazy signed them to Ruthless Records, bridging the gap between Midwest speed and West Coast G-Funk aesthetics.",
+                figures: "Bone Thugs-n-Harmony, Kid Cudi, Machine Gun Kelly",
+                impact: "Popularized the melodic, double-time harmonizing flow."
+            },
+            'native': {
+                title: "NATIVE AMERICAN RESISTANCE",
+                year: "Pre-History - Present",
+                color: "text-yellow-500",
+                description: "Hip-Hop has become a modern tool for indigenous storytelling and resistance. Artists use the culture to address decolonization, water rights, and the preservation of native languages, often blending traditional singing and drumming with boom-bap production.",
+                figures: "Supaman, Frank Waln, Redified, Litefoot",
+                impact: "Reclaiming the narrative and fighting erasure through rhyme."
+            },
+            'mexico': {
+                title: "MEXICO: RAP MEXICANO",
+                year: "1990s - Present",
+                color: "text-cyan-400",
+                description: "Mexican Hip-Hop is a massive, diverse scene ranging from the Chicano-influenced 'Rap Malandro' to socially conscious lyricism. Groups like Control Machete pioneered the fusion of local sounds with hardcore rap, creating anthems that resonated across all Latin America.",
+                figures: "Control Machete, Cartel de Santa, Alemán, Snow Tha Product",
+                impact: "A major voice for youth culture across the Spanish-speaking world."
+            },
+            'france': {
+                title: "FRANCE: LE RAP FRANÇAIS",
+                year: "1980s - Present",
+                color: "text-white",
+                description: "France is the second-largest hip-hop market in the world. Early pioneers like MC Solaar brought a poetic, jazz-influenced style, while groups like NTM and IAM brought raw, political energy from the banlieues (suburbs).",
+                figures: "MC Solaar, IAM, Suprême NTM, Booba, PNL",
+                impact: "Developing a unique 'Cloud Rap' style (PNL) that influenced the world."
+            },
+            'ukdrill': {
+                title: "UK: GRIME & DRILL",
+                year: "2000s - Present",
+                color: "text-white",
+                description: "Starting with Grime (140 BPM, electronic sounds) and evolving into UK Drill. The UK sound is distinct for its sliding basslines, dark piano loops, and Caribbean-influenced slang.",
+                figures: "Skepta, Stormzy, Dave, Central Cee",
+                impact: "Exported 'Drill' back to NY, changing the US sound."
+            },
+            'germany': {
+                title: "GERMANY: DEUTSCHRAP",
+                year: "1990s - Present",
+                color: "text-white",
+                description: "Initially heavily influenced by American boom bap, German rap evolved a distinct identity. From the pop-rap of Die Fantastischen Vier to the aggressive 'Gangsta' rap of Aggro Berlin.",
+                figures: "Bushido, Sido, Kool Savas, Apache 207",
+                impact: "Massive commercial dominance in Central Europe."
+            },
+            'norway': {
+                title: "NORWAY: NORDIC FLAVOR",
+                year: "1990s - Present",
+                color: "text-white",
+                description: "The Norwegian scene is known for its political edge. Groups like Gatas Parlament have used rap as a vehicle for leftist politics. Demonstrating true global expansion, they collaborated with US underground legends like Sean Price, Pumpkinhead, and Venomous2000.",
+                figures: "Gatas Parlament, Karpe, Madcon",
+                impact: "Proving that Hip-Hop's message of resistance transcends language barriers."
+            },
+            'russia': {
+                title: "RUSSIA: RUSSIAN RAP",
+                year: "2000s - Present",
+                color: "text-white",
+                description: "A scene that values dense, poetic lyricism and battle rap culture. Russian rap ranges from club bangers to deeply political underground tracks reflecting post-Soviet realities.",
+                figures: "Timati, Oxxxymiron, Basta, Pharaon",
+                impact: "One of the most active Battle Rap scenes (Versus Battle) globally."
+            },
+            'siberia': {
+                title: "SIBERIA: THE FROZEN UNDERGROUND",
+                year: "2010s - Present",
+                color: "text-white",
+                description: "Deep in the Russian interior, a distinct scene thrives. A notable example of global grassroots connection is the collaboration between Siberian artist Trilian and New Jersey's Venomous2000, showcasing how the culture connects the most distant points on the map.",
+                figures: "Trilian, 104, Truwer",
+                impact: "Demonstrating the global reach of the underground network."
+            },
+            'japan': {
+                title: "JAPAN: J-HIP HOP",
+                year: "1990s - Present",
+                color: "text-cyan-400",
+                description: "Japanese Hip-Hop started with a focus on breaking and DJing. Producers like Nujabes created a global cult following for 'Lo-Fi' jazz hop. Today, the scene mixes Trap with distinct Japanese street fashion.",
+                figures: "Nujabes, Zeebra, Teriyaki Boyz, KOHH",
+                impact: "Pioneered the Lo-Fi / Jazz Hop aesthetic globally."
+            },
+            'china': {
+                title: "CHINA: THE RAP OF CHINA",
+                year: "2000s - Present",
+                color: "text-cyan-400",
+                description: "Despite strict censorship, Hip-Hop exploded in China via underground battles (Iron Mic) and reality TV. The scene mixes trap beats with dialect rap (Sichuanese) and traditional Chinese instrumentation.",
+                figures: "Higher Brothers, GAI, Vava, MaSiWei, Lay Zhang",
+                impact: "A massive new market navigating tradition and modernity."
+            },
+            'india': {
+                title: "INDIA: DESI HIP HOP & GULLY RAP",
+                year: "2000s - Present",
+                color: "text-cyan-400",
+                description: "From the pioneering sounds of Panjabi MC in the UK to the explosion of 'Gully Rap' in Mumbai. India's scene is a massive blend of regional languages, street struggle, and Bollywood polish. Recent viral hits have put Indian lyricism on the global map.",
+                figures: "Divine, Naezy, Hanumankind, Prabh Deep, Brodha V",
+                impact: "Bringing vernacular storytelling to a billion people."
+            },
+            'asia': {
+                title: "SOUTH KOREA: K-HIP HOP",
+                year: "2000s - Present",
+                color: "text-cyan-400",
+                description: "Exploding via shows like 'Show Me The Money', K-Hip Hop blends high-speed technical rapping with high-fashion visuals. It exists comfortably alongside the K-Pop machine but maintains its own edge.",
+                figures: "Keith Ape, Jay Park, Zico, CL",
+                impact: "Bridging the gap between Idol culture and underground rap."
+            },
+            'brazil': {
+                title: "BRAZIL: HIP HOP & FUNK",
+                year: "1980s - Present",
+                color: "text-cyan-400",
+                description: "Sao Paulo acts like Racionais MC's brought conscious, political rap to the favelas. Meanwhile, Rio developed 'Baile Funk' (Funk Carioca), a distinct, high-energy rhythm cousin to Miami Bass.",
+                figures: "Racionais MC's, Emicida, Marcelo D2, Anitta",
+                impact: "Giving a voice to the favelas and Afro-Brazilian identity."
+            },
+            'afrobeats': {
+                title: "NIGERIA: NAIJA RAP & AFROBEATS",
+                year: "2010s - Present",
+                color: "text-purple-500",
+                description: "The giant of Africa. Nigerian Hip-Hop (Naija Rap) blends indigenous languages (Igbo, Yoruba) with English. Pioneers like M.I Abaga set the bar for lyricism, while the Afrobeats explosion took the rhythm global.",
+                figures: "M.I Abaga, Olamide, Phyno, Burna Boy, Wizkid",
+                impact: "Reversing the flow: Africa now influences American pop."
+            },
+            'palestine': {
+                title: "PALESTINE: RESISTANCE MUSIC",
+                year: "1990s - Present",
+                color: "text-red-500",
+                description: "Palestinian Hip-Hop is inextricably linked to identity and resistance. DAM (Da Arabian MCs) from Lod famously used Hip-Hop to broadcast the reality of occupation to the world. It is 'CNN for the people' in its purest form.",
+                figures: "DAM, Shadia Mansour, The Synaptik, MC Abdul",
+                impact: "A powerful tool for cultural preservation and political protest."
+            },
+            'southafrica': {
+                title: "SOUTH AFRICA: KWAITO & LYRICAL",
+                year: "1990s - Present",
+                color: "text-purple-500",
+                description: "Post-Apartheid South Africa developed Kwaito (slowed house beats with vocals). The modern scene features world-class lyricists rapping in English, Zulu, and Xhosa, and the new 'Amapiano' wave.",
+                figures: "Nasty C, Cassper Nyovest, AKA, Die Antwoord",
+                impact: "Amapiano is currently taking over global dancefloors."
+            }
+        };
+
+        // --- CORE SCRIPT EXECUTION STARTS HERE, ENSURING ALL HTML IS LOADED ---
+        window.onload = function() {
+            // Initialize Icons
+            lucide.createIcons();
+
+            // --- CHART DATA AND INITIALIZATION ---
+            initRadarChart();
+
+            const ctxLine = document.getElementById('lineChart00s');
+            if (ctxLine) {
+                new Chart(ctxLine, {
+                    type: 'line', data: {
+                        labels: ['2000', '2002', '2004', '2006', '2008', '2010'],
+                        datasets: [
+                            { label: 'CD Sales', data: [95, 80, 65, 50, 35, 20], borderColor: '#ef4444', backgroundColor: '#ef4444', tension: 0.4 },
+                            { label: 'Digital/Piracy', data: [5, 20, 35, 50, 65, 80], borderColor: '#3b82f6', backgroundColor: '#3b82f6', tension: 0.4 }
+                        ]
+                    },
+                    options: {
+                        ...commonOptions,
+                        scales: { y: { grid: { color: gridColor }, ticks: { color: textColor } }, x: { grid: { display: false }, ticks: { color: textColor } } }
+                    }
+                });
+            }
+
+            const ctxBar10 = document.getElementById('barChart10s');
+            if (ctxBar10) {
+                new Chart(ctxBar10, {
+                    type: 'bar', data: {
+                        labels: ['Hip-Hop/R&B', 'Rock', 'Pop', 'Country'],
+                        datasets: [{
+                            label: 'Market Share % (2017)', data: [24.5, 20.8, 12.1, 8.7],
+                            backgroundColor: ['#22c55e', '#374151', '#f472b6', '#f59e0b'], borderRadius: 2
+                        }]
+                    },
+                    options: {
+                        ...commonOptions, indexAxis: 'y',
+                        scales: { x: { grid: { color: gridColor }, ticks: { color: textColor } }, y: { grid: { display: false }, ticks: { color: '#fff', font: { weight: 'bold' } } } }
+                    }
+                });
+            }
+
+            const ctxBar20 = document.getElementById('barChart20s');
+            if (ctxBar20) {
+                new Chart(ctxBar20, {
+                    type: 'bar', data: {
+                        labels: ['Traditional Promo', 'Viral/TikTok Hit'],
+                        datasets: [{
+                            label: 'Days to Chart', data: [90, 14],
+                            backgroundColor: ['#4b5563', '#ec4899'], borderRadius: 4, barThickness: 30
+                        }]
+                    },
+                    options: {
+                        ...commonOptions,
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor }, title: { display: true, text: 'Days', color: '#666' } },
+                            x: { grid: { display: false }, ticks: { color: '#fff' } }
+                        }
+                    }
+                });
+            }
+
+
+            // --- GENERAL SITE INTERACTIVITY (Timeline and Navigation) ---
+            const sections = document.querySelectorAll('section, header');
+            const navDots = document.querySelectorAll('.nav-dot');
+            
+            // Handle Fade-In Animations (Intersection Observer)
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Handle Navigation Dot Highlighting (Scroll Logic)
+            window.addEventListener('scroll', () => {
+                let current = '';
+                const scrollY = window.scrollY;
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+
+                    if (scrollY >= (sectionTop - sectionHeight / 3)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navDots.forEach(dot => {
+                    dot.classList.remove('active');
+                    if (dot.id === `nav-${current}`) {
+                        dot.classList.add('active');
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
+
